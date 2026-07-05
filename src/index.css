@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    background: #050505;
+    scroll-behavior: auto;
+  }
+
+  html.lenis {
+    height: auto;
+  }
+
+  body {
+    @apply bg-void text-bone font-body antialiased;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background: #ff003c;
+    color: #050505;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display uppercase;
+    line-height: 0.95;
+  }
+
+  /* Visible keyboard focus for accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #ff003c;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* Hide native cursor only when the custom one is active (fine pointer, no reduced motion) */
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .noise-layer {
+    background-image: theme('backgroundImage.grain');
+    background-repeat: repeat;
+    mix-blend-mode: overlay;
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1.5px rgba(245, 243, 238, 0.5);
+    color: transparent;
+  }
+
+  .frequency-label {
+    @apply font-mono text-xs tracking-widest2 uppercase text-ember;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff003c;
+  border-radius: 0;
+}
